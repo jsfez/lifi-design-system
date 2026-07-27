@@ -71,15 +71,6 @@ function ActivityCard({
 			className={cn("gap-6 rounded-lg p-4 shadow-sm", className)}
 			{...props}
 		>
-			{imageUrl ? (
-				<img
-					src={imageUrl}
-					alt=""
-					className="aspect-[2/1] w-full rounded-xl object-cover"
-				/>
-			) : (
-				<div className="aspect-[2/1] w-full rounded-xl bg-muted" />
-			)}
 			<div
 				data-slot="activity-card-content"
 				className="flex flex-1 flex-col justify-between gap-4"
@@ -122,6 +113,15 @@ function ActivityCard({
 					) : null}
 				</div>
 			</div>
+			{imageUrl ? (
+				<img
+					src={imageUrl}
+					alt=""
+					className="aspect-[2/1] w-full rounded-xl object-cover"
+				/>
+			) : (
+				<div className="aspect-[2/1] w-full rounded-xl bg-muted" />
+			)}
 		</Card>
 	);
 }
