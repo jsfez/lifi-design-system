@@ -1,0 +1,13 @@
+{
+	"name": "lifi-design-system-argos",
+	"private": true,
+	"type": "module",
+	"description": "Argos visual testing harness. Isolated from the pnpm lockfile so the repo install stays frozen.",
+	"scripts": {
+		"test": "playwright test"
+	},
+	"devDependencies": {
+		"@argos-ci/playwright": "^7.4.0",
+		"@playwright/test": "^1.60.0"
+	}
+}

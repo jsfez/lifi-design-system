@@ -1,0 +1,44 @@
+name: Argos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  # Argos authenticates through GitHub's OIDC provider, so the workflow needs
+  # no project token and no repository secret.
+  id-token: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  visual:
+    name: Visual tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Argos reads the git history to resolve the build's baseline.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build-storybook
+      - name: Install the visual test harness
+        working-directory: argos
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: argos
+        run: npx playwright install --with-deps chromium
+      - name: Capture stories
+        working-directory: argos
+        run: npx playwright test

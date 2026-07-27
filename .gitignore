@@ -36,3 +36,9 @@ storybook-static
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Argos visual testing harness
+/argos/node_modules
+/argos/screenshots
+/argos/test-results
+/argos/playwright-report
